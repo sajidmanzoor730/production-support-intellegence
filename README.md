@@ -1,6 +1,6 @@
 # Production Support Intelligence
 
-[![CI](https://github.com/sajidmanzoor730/production-support-intellegence-/actions/workflows/ci.yml/badge.svg)](https://github.com/sajidmanzoor730/production-support-intellegence-/actions/workflows/ci.yml)
+[![CI](https://github.com/sajidmanzoor730/production-support-intellegence/actions/workflows/ci.yml/badge.svg)](https://github.com/sajidmanzoor730/production-support-intellegence/actions/workflows/ci.yml)
 
 A Java-based production support workflow platform for demonstrating incident management, SLA tracking, diagnostic triage and operational observability.
 
@@ -70,8 +70,8 @@ The following screenshots were captured from the locally running demo applicatio
 Clone the repository and start the stack:
 
 ```bash
-git clone https://github.com/sajidmanzoor730/production-support-intellegence-.git
-cd production-support-intellegence-
+git clone https://github.com/sajidmanzoor730/production-support-intellegence.git
+cd production-support-intellegence
 docker compose up --build -d
 docker compose ps
 ```
