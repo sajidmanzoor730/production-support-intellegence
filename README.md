@@ -1,5 +1,7 @@
 # Production Support Intelligence
 
+[![CI](https://github.com/sajidmanzoor730/production-support-intellegence-/actions/workflows/ci.yml/badge.svg)](https://github.com/sajidmanzoor730/production-support-intellegence-/actions/workflows/ci.yml)
+
 A Java-based production support workflow platform for demonstrating incident management, SLA tracking, diagnostic triage and operational observability.
 
 Built with **Java 21, Spring Boot 3.5, PostgreSQL, Flyway, Micrometer and Prometheus**. The project models a practical support-engineering workflow using synthetic incidents and service data.
@@ -68,8 +70,8 @@ The following screenshots were captured from the locally running demo applicatio
 Clone the repository and start the stack:
 
 ```bash
-git clone https://github.com/sajuu730/production-support-intelligence.git
-cd production-support-intelligence
+git clone https://github.com/sajidmanzoor730/production-support-intellegence-.git
+cd production-support-intellegence-
 docker compose up --build -d
 docker compose ps
 ```
@@ -85,7 +87,7 @@ Default local endpoints:
 | Health | http://localhost:8080/actuator/health |
 | Prometheus metrics | http://localhost:8080/actuator/prometheus |
 
-If host port **8080** is already in use, change the host side of the app port mapping in `docker-compose.yml` (for example, `8081:8080`) and use that host port in the URLs above.
+If host port **8080** is already in use, change the host side of the app port mapping in `docker-compose.yml` (for example, `127.0.0.1:8081:8080`) and use that host port in the URLs above.
 
 ### Demo credentials and local secrets
 
@@ -140,6 +142,20 @@ mvn --batch-mode verify
 ```
 
 The test profile uses H2. The GitHub Actions workflow runs Maven verification on pushes and pull requests.
+
+## Troubleshooting and failure recovery
+
+| Symptom | First checks | Recovery |
+|---|---|---|
+| HTTP 401 | Demo Basic credentials and Authorization header | Correct credentials; do not log passwords |
+| HTTP 400 | Request body and validation details | Correct invalid fields |
+| Invalid lifecycle transition | Current incident state and allowed transitions | Select an allowed next state |
+| Database unavailable | Compose health, JDBC connection, migration logs | Restore database before restarting app |
+| SLA breach | Severity, recorded timestamps and monitor interval | Investigate incident and verify deadline calculation |
+
+## Repository provenance and verification
+
+Imported from the owner's other personal GitHub account ([original repository](https://github.com/sajuu730/production-support-intelligence)). The imported main commit and Git tree matched the original at import. Existing Java package names and commit authorship are retained intentionally. CI results on this account are separate from historical runs. See [verification checklist](docs/verification.md) and [security boundaries](SECURITY.md).
 
 ## Documentation
 
