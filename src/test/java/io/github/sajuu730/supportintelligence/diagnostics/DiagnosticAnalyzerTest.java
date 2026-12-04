@@ -7,4 +7,6 @@ class DiagnosticAnalyzerTest {
  @Test void detectsNetworkTimeout(){var r=analyzer.analyze("Connection timed out calling upstream");assertThat(r.category()).isEqualTo(IncidentCategory.NETWORK);assertThat(r.code()).isEqualTo("NETWORK_CONNECTIVITY");}
  @Test void detectsDatabaseContention(){assertThat(analyzer.analyze("SQLSTATE 40P01 deadlock detected").category()).isEqualTo(IncidentCategory.DATABASE);}
  @Test void unknownTextRemainsUnclassified(){assertThat(analyzer.analyze("routine startup completed").category()).isEqualTo(IncidentCategory.UNKNOWN);}
+ @Test void detectsMemoryExhaustionBeforeGenericException(){var r=analyzer.analyze("OutOfMemoryError: Java heap space exception");assertThat(r.category()).isEqualTo(IncidentCategory.INFRASTRUCTURE);assertThat(r.code()).isEqualTo("RESOURCE_EXHAUSTION");}
+ @Test void detectsUppercaseApplicationError(){var r=analyzer.analyze("HTTP 503 SERVICE UNAVAILABLE");assertThat(r.category()).isEqualTo(IncidentCategory.APPLICATION);assertThat(r.code()).isEqualTo("APPLICATION_ERROR");}
 }
