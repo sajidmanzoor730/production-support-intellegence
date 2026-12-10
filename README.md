@@ -182,3 +182,7 @@ See [docs/limitations.md](docs/limitations.md) for the full list and potential n
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Incident triage verification
+
+Compare severity and SLA deadlines before changing an incident status. Inspect the activity history after assignment or transition, and treat diagnostic classifications as suggested checks rather than confirmed root causes.
