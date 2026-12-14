@@ -186,3 +186,6 @@ Released under the [MIT License](LICENSE).
 ## Incident triage verification
 
 Compare severity and SLA deadlines before changing an incident status. Inspect the activity history after assignment or transition, and treat diagnostic classifications as suggested checks rather than confirmed root causes.
+
+<!-- Maintenance verification guidance -->
+**Verification checklist:** Check duplicate incident identifiers, missing timestamps and tenant boundaries; verify that failed ingestion does not silently discard records.
