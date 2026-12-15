@@ -188,4 +188,4 @@ Released under the [MIT License](LICENSE).
 Compare severity and SLA deadlines before changing an incident status. Inspect the activity history after assignment or transition, and treat diagnostic classifications as suggested checks rather than confirmed root causes.
 
 <!-- Maintenance verification guidance -->
-**Verification checklist:** Check duplicate incident identifiers, missing timestamps and tenant boundaries; verify that failed ingestion does not silently discard records.
+**How to verify:** For a suspected missed SLA, write down the event timestamp, the computed deadline and the first qualifying response as separate fields. Use the incident activity history to explain which transition changed the result.
